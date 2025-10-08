@@ -6,14 +6,91 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DE9C71892E1E8B7600975B38 /* TVServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE9C71882E1E8B7600975B38 /* TVServices.framework */; };
+		DE9C71902E1E8B7600975B38 /* RegioTV Top Shelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE9C71862E1E8B7600975B38 /* RegioTV Top Shelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DE9C718E2E1E8B7600975B38 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DE9C714A2E1E665F00975B38 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE9C71852E1E8B7600975B38;
+			remoteInfo = "RegioTV Top Shelf";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DE9C71952E1E8B7600975B38 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DE9C71902E1E8B7600975B38 /* RegioTV Top Shelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		DE9C71522E1E665F00975B38 /* RegioTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RegioTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE9C71862E1E8B7600975B38 /* RegioTV Top Shelf.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "RegioTV Top Shelf.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE9C71882E1E8B7600975B38 /* TVServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = TVServices.framework; path = System/Library/Frameworks/TVServices.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DE9C71912E1E8B7600975B38 /* Exceptions for "RegioTV Top Shelf" folder in "RegioTV Top Shelf" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DE9C71852E1E8B7600975B38 /* RegioTV Top Shelf */;
+		};
+		DE9C71992E1E8DE900975B38 /* Exceptions for "RegioTV" folder in "RegioTV Top Shelf" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				logos/atv.png,
+				logos/avs.png,
+				logos/avs.svg,
+				"logos/focus-wtv.svg",
+				logos/focus.png,
+				logos/ring.png,
+				logos/robtv.png,
+				logos/tvl.png,
+				logos/tvo.png,
+				logos/wtv.png,
+				SharedChannelData.swift,
+			);
+			target = DE9C71852E1E8B7600975B38 /* RegioTV Top Shelf */;
+		};
+		DE9C71A42E1E900E00975B38 /* Exceptions for "RegioTV" folder in "RegioTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DE9C71512E1E665F00975B38 /* RegioTV */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DE9C71542E1E665F00975B38 /* RegioTV */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE9C71A42E1E900E00975B38 /* Exceptions for "RegioTV" folder in "RegioTV" target */,
+				DE9C71992E1E8DE900975B38 /* Exceptions for "RegioTV" folder in "RegioTV Top Shelf" target */,
+			);
 			path = RegioTV;
+			sourceTree = "<group>";
+		};
+		DE9C718A2E1E8B7600975B38 /* RegioTV Top Shelf */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE9C71912E1E8B7600975B38 /* Exceptions for "RegioTV Top Shelf" folder in "RegioTV Top Shelf" target */,
+			);
+			path = "RegioTV Top Shelf";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,6 +103,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE9C71832E1E8B7600975B38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE9C71892E1E8B7600975B38 /* TVServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -33,6 +118,8 @@
 			isa = PBXGroup;
 			children = (
 				DE9C71542E1E665F00975B38 /* RegioTV */,
+				DE9C718A2E1E8B7600975B38 /* RegioTV Top Shelf */,
+				DE9C71872E1E8B7600975B38 /* Frameworks */,
 				DE9C71532E1E665F00975B38 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +128,17 @@
 			isa = PBXGroup;
 			children = (
 				DE9C71522E1E665F00975B38 /* RegioTV.app */,
+				DE9C71862E1E8B7600975B38 /* RegioTV Top Shelf.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DE9C71872E1E8B7600975B38 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DE9C71882E1E8B7600975B38 /* TVServices.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +151,12 @@
 				DE9C714E2E1E665F00975B38 /* Sources */,
 				DE9C714F2E1E665F00975B38 /* Frameworks */,
 				DE9C71502E1E665F00975B38 /* Resources */,
+				DE9C71952E1E8B7600975B38 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DE9C718F2E1E8B7600975B38 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DE9C71542E1E665F00975B38 /* RegioTV */,
@@ -69,6 +167,28 @@
 			productName = RegioTV;
 			productReference = DE9C71522E1E665F00975B38 /* RegioTV.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DE9C71852E1E8B7600975B38 /* RegioTV Top Shelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE9C71922E1E8B7600975B38 /* Build configuration list for PBXNativeTarget "RegioTV Top Shelf" */;
+			buildPhases = (
+				DE9C71822E1E8B7600975B38 /* Sources */,
+				DE9C71832E1E8B7600975B38 /* Frameworks */,
+				DE9C71842E1E8B7600975B38 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DE9C718A2E1E8B7600975B38 /* RegioTV Top Shelf */,
+			);
+			name = "RegioTV Top Shelf";
+			packageProductDependencies = (
+			);
+			productName = "RegioTV Top Shelf";
+			productReference = DE9C71862E1E8B7600975B38 /* RegioTV Top Shelf.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +201,9 @@
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					DE9C71512E1E665F00975B38 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					DE9C71852E1E8B7600975B38 = {
 						CreatedOnToolsVersion = 16.2;
 					};
 				};
@@ -100,12 +223,20 @@
 			projectRoot = "";
 			targets = (
 				DE9C71512E1E665F00975B38 /* RegioTV */,
+				DE9C71852E1E8B7600975B38 /* RegioTV Top Shelf */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		DE9C71502E1E665F00975B38 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE9C71842E1E8B7600975B38 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +253,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE9C71822E1E8B7600975B38 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DE9C718F2E1E8B7600975B38 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE9C71852E1E8B7600975B38 /* RegioTV Top Shelf */;
+			targetProxy = DE9C718E2E1E8B7600975B38 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		DE9C71602E1E666000975B38 /* Debug */ = {
@@ -255,6 +401,8 @@
 				DEVELOPMENT_TEAM = 33YWZWTTJK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RegioTV/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -281,6 +429,8 @@
 				DEVELOPMENT_TEAM = 33YWZWTTJK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RegioTV/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -290,6 +440,56 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = be.titansofindustry.RegioTV;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		DE9C71932E1E8B7600975B38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 33YWZWTTJK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RegioTV Top Shelf/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RegioTV Top Shelf";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "be.titansofindustry.RegioTV.RegioTV-Top-Shelf";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		DE9C71942E1E8B7600975B38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 33YWZWTTJK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RegioTV Top Shelf/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RegioTV Top Shelf";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "be.titansofindustry.RegioTV.RegioTV-Top-Shelf";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 3;
@@ -313,6 +513,15 @@
 			buildConfigurations = (
 				DE9C71632E1E666000975B38 /* Debug */,
 				DE9C71642E1E666000975B38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE9C71922E1E8B7600975B38 /* Build configuration list for PBXNativeTarget "RegioTV Top Shelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE9C71932E1E8B7600975B38 /* Debug */,
+				DE9C71942E1E8B7600975B38 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

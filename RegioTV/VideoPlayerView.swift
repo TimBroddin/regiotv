@@ -12,113 +12,73 @@ class VideoPlayerViewModel: NSObject, ObservableObject {
     @Published var player: AVPlayer?
     @Published var showError = false
     @Published var errorMessage = ""
+    private var statusObserver: NSKeyValueObservation?
+    private var loadTask: Task<Void, Never>?
     
     func setupPlayer(for channel: Channel) {
         print("🎥 Setting up player for: \(channel.streamURL)")
-        guard let url = URL(string: channel.streamURL.trimmingCharacters(in: .whitespacesAndNewlines)) else { 
-            print("❌ Invalid URL: \(channel.streamURL)")
-            return 
-        }
-        
-        // Get headers based on the streaming provider
-        let headers = getHeadersForChannel(channel)
-        
-        // Create URL asset with headers
-        let asset = AVURLAsset(url: url, options: [
-            "AVURLAssetHTTPHeaderFieldsKey": headers
-        ])
-        
-        let playerItem = AVPlayerItem(asset: asset)
-        
-        // Add error handling
-        playerItem.addObserver(self, forKeyPath: "status", options: [.old, .new], context: nil)
-        
-        player = AVPlayer(playerItem: playerItem)
-        player?.play()
-        
-        print("✅ Player setup complete with headers: \(headers.keys.joined(separator: ", "))")
-    }
-    
-    private func getHeadersForChannel(_ channel: Channel) -> [String: String] {
-        let streamURL = channel.streamURL.lowercased()
-        
-        if streamURL.contains("rambla.be") {
-            // Headers for Rambla (Clevercast) streams
-            return [
-                "Accept": "*/*",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br",
-                "Origin": "https://player.clevercast.com",
-                "Referer": "https://player.clevercast.com/",
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
-                "Sec-Fetch-Site": "cross-site",
-                "Sec-Fetch-Mode": "cors",
-                "Sec-Fetch-Dest": "empty"
-            ]
-        } else if streamURL.contains("zendzend.com") {
-            // Headers for Zendzend streams
-            return [
-                "Accept": "*/*",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br",
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
-                "Connection": "keep-alive"
-            ]
-        } else if streamURL.contains("zndznd.com") {
-            // Headers for zndznd streams
-            return [
-                "Accept": "*/*",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br",
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
-                "Connection": "keep-alive"
-            ]
-        } else {
-            // Generic headers for other streams
-            return [
-                "Accept": "*/*",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate",
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
-                "Connection": "keep-alive"
-            ]
-        }
-    }
-    
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        DispatchQueue.main.async {
-            if keyPath == "status" {
-                if let playerItem = object as? AVPlayerItem {
-                    switch playerItem.status {
-                    case .readyToPlay:
-                        print("✅ Player ready to play")
-                    case .failed:
-                        let errorMsg: String
-                        if let error = playerItem.error {
-                            print("❌ Player failed with error: \(error.localizedDescription)")
-                            errorMsg = error.localizedDescription
-                        } else {
-                            errorMsg = "Unknown streaming error"
+        loadTask?.cancel()
+        player?.pause()
+        player = nil
+        showError = false
+        errorMessage = ""
+
+        loadTask = Task { [weak self] in
+            guard let self else {
+                return
+            }
+
+            guard let playerItem = await StreamPlaybackFactory.makePlayerItem(for: channel),
+                  !Task.isCancelled else {
+                await MainActor.run {
+                    self.errorMessage = "Failed to load stream."
+                    self.showError = true
+                }
+                return
+            }
+
+            await MainActor.run {
+                self.statusObserver = playerItem.observe(\.status, options: [.old, .new]) { [weak self] playerItem, _ in
+                    DispatchQueue.main.async {
+                        switch playerItem.status {
+                        case .readyToPlay:
+                            print("✅ Player ready to play")
+                        case .failed:
+                            let errorMsg = playerItem.error?.localizedDescription ?? "Unknown streaming error"
+                            print("❌ Player failed with error: \(errorMsg)")
+                            self?.errorMessage = "Failed to load stream: \(errorMsg)"
+                            self?.showError = true
+                        case .unknown:
+                            print("⏳ Player status unknown")
+                        @unknown default:
+                            break
                         }
-                        self.errorMessage = "Failed to load stream: \(errorMsg)"
-                        self.showError = true
-                    case .unknown:
-                        print("⏳ Player status unknown")
-                    @unknown default:
-                        break
                     }
                 }
+
+                self.player = AVPlayer(playerItem: playerItem)
+                self.player?.play()
             }
         }
+    }
+
+    deinit {
+        loadTask?.cancel()
+        statusObserver = nil
     }
 }
 
 struct VideoPlayerView: View {
     let channel: Channel
     let onDismiss: () -> Void
+
     @StateObject private var viewModel = VideoPlayerViewModel()
     @State private var showControls = true
     @State private var controlsTimer: Timer?
+
+    private var channelData: ChannelData? {
+        SharedChannelProvider.shared.channelByName(channel.name)
+    }
     
     var body: some View {
         ZStack {
@@ -146,31 +106,26 @@ struct VideoPlayerView: View {
             if showControls {
                 VStack {
                     HStack {
-                       
-                        
-                        Spacer()
-                        
-                        VStack(alignment: .trailing, spacing: 8) {
-                            if let uiImage = UIImage(named: channel.logoURL) {
-                                Image(uiImage: uiImage)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(maxWidth: 200, maxHeight: 80)
-                                    .shadow(color: .black.opacity(0.5), radius: 4, x: 0, y: 2)
-                            } else {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Terug om te bladeren")
+                                .font(.system(size: 18, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.white.opacity(0.68))
+
+                            HStack(spacing: 14) {
                                 Text(channel.name)
-                                    .font(.title)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(
-                                        LinearGradient(
-                                            colors: [.white, Color(red: 0.9, green: 0.95, blue: 1.0)],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        )
-                                    )
-                                    .shadow(color: .black.opacity(0.5), radius: 4, x: 0, y: 2)
+                                    .font(.system(size: 38, weight: .bold, design: .rounded))
+                                    .foregroundStyle(.white)
+
+                                if let region = channelData?.region {
+                                    Text(region)
+                                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                                        .foregroundStyle(.white.opacity(0.82))
+                                        .padding(.horizontal, 14)
+                                        .padding(.vertical, 8)
+                                        .background(.white.opacity(0.12), in: Capsule())
+                                }
                             }
-                            
+
                             HStack(spacing: 8) {
                                 Circle()
                                     .fill(Color.red)
@@ -195,6 +150,26 @@ struct VideoPlayerView: View {
                                     )
                                     .shadow(color: .red.opacity(0.4), radius: 4, x: 0, y: 2)
                             }
+                        }
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 24)
+                        .background(
+                            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                                .fill(.black.opacity(0.38))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                                        .stroke(.white.opacity(0.10), lineWidth: 1)
+                                )
+                        )
+
+                        Spacer()
+
+                        if let uiImage = UIImage(named: channel.logoURL) {
+                            Image(uiImage: uiImage)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(maxWidth: 220, maxHeight: 88)
+                                .shadow(color: .black.opacity(0.5), radius: 4, x: 0, y: 2)
                         }
                     }
                     .padding(.horizontal, 60)
